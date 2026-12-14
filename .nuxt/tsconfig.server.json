@@ -1,0 +1,372 @@
+{
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "jsx": "preserve",
+    "allowSyntheticDefaultImports": true,
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment",
+    "paths": {
+      "#imports": [
+        "./types/nitro-imports"
+      ],
+      "~/*": [
+        "../app/*"
+      ],
+      "@/*": [
+        "../app/*"
+      ],
+      "~~/*": [
+        "../*"
+      ],
+      "@@/*": [
+        "../*"
+      ],
+      "@nuxt/schema": [
+        "../node_modules/@nuxt/schema"
+      ],
+      "nuxt": [
+        "../node_modules/nuxt"
+      ],
+      "@unhead/vue": [
+        "../node_modules/@unhead/vue"
+      ],
+      "@vue/runtime-core": [
+        "../node_modules/@vue/runtime-core"
+      ],
+      "@vue/compiler-sfc": [
+        "../node_modules/@vue/compiler-sfc"
+      ],
+      "vite/client": [
+        "../node_modules/vite/client"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\@nuxtjs\\robots\\dist\\module.mjs": [
+        "../node_modules/@nuxtjs/robots"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\@nuxtjs\\sitemap\\dist\\module.mjs": [
+        "../node_modules/@nuxtjs/sitemap"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-link-checker\\dist\\module.mjs": [
+        "../node_modules/nuxt-link-checker"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-og-image\\dist\\module.mjs": [
+        "../node_modules/nuxt-og-image"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-schema-org\\dist\\module.mjs": [
+        "../node_modules/nuxt-schema-org"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-seo-utils\\dist\\module.mjs": [
+        "../node_modules/nuxt-seo-utils"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-site-config\\dist\\module.mjs": [
+        "../node_modules/nuxt-site-config"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-skew-protection\\dist\\module.mjs": [
+        "../node_modules/nuxt-skew-protection"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxt-ai-ready\\dist\\module.mjs": [
+        "../node_modules/nuxt-ai-ready"
+      ],
+      "C:\\DEV\\niagacenter\\me\\node_modules\\nuxtseo-shared\\dist\\module.mjs": [
+        "../node_modules/nuxtseo-shared"
+      ],
+      "@nuxtjs/robots": [
+        "../node_modules/@nuxtjs/robots"
+      ],
+      "@nuxtjs/sitemap": [
+        "../node_modules/@nuxtjs/sitemap"
+      ],
+      "nuxt-link-checker": [
+        "../node_modules/nuxt-link-checker"
+      ],
+      "nuxt-og-image": [
+        "../node_modules/nuxt-og-image"
+      ],
+      "nuxt-schema-org": [
+        "../node_modules/nuxt-schema-org"
+      ],
+      "nuxt-seo-utils": [
+        "../node_modules/nuxt-seo-utils"
+      ],
+      "nuxt-site-config": [
+        "../node_modules/nuxt-site-config"
+      ],
+      "nuxt-skew-protection": [
+        "../node_modules/nuxt-skew-protection"
+      ],
+      "nuxt-ai-ready": [
+        "../node_modules/nuxt-ai-ready"
+      ],
+      "defu": [
+        "../node_modules/defu"
+      ],
+      "consola": [
+        "../node_modules/consola"
+      ],
+      "ofetch": [
+        "../node_modules/ofetch"
+      ],
+      "nuxt/schema": [
+        "../node_modules/@nuxt/schema"
+      ],
+      "#nuxtseo/h3": [
+        "../node_modules/h3/dist/index"
+      ],
+      "nitropack/types": [
+        "../node_modules/nitropack/types"
+      ],
+      "nitropack/runtime": [
+        "../node_modules/nitropack/runtime"
+      ],
+      "nitropack": [
+        "../node_modules/nitropack"
+      ],
+      "h3": [
+        "../node_modules/h3"
+      ],
+      "crossws": [
+        "../node_modules/crossws"
+      ],
+      "#shared": [
+        "../shared"
+      ],
+      "#shared/*": [
+        "../shared/*"
+      ],
+      "#server": [
+        "../server"
+      ],
+      "#server/*": [
+        "../server/*"
+      ],
+      "#build": [
+        "./"
+      ],
+      "#build/*": [
+        "./*"
+      ],
+      "#internal/nuxt/paths": [
+        "../node_modules/@nuxt/nitro-server/dist/runtime/utils/paths"
+      ],
+      "nuxt/app": [
+        "../node_modules/nuxt/dist/app"
+      ],
+      "nuxt/app/*": [
+        "../node_modules/nuxt/dist/app/*"
+      ],
+      "#unhead/composables": [
+        "../node_modules/nuxt/dist/head/runtime/composables"
+      ],
+      "#robots/app": [
+        "../node_modules/@nuxtjs/robots/dist/runtime/app"
+      ],
+      "#robots/app/*": [
+        "../node_modules/@nuxtjs/robots/dist/runtime/app/*"
+      ],
+      "#robots/server": [
+        "../node_modules/@nuxtjs/robots/dist/runtime/server"
+      ],
+      "#robots/server/*": [
+        "../node_modules/@nuxtjs/robots/dist/runtime/server/*"
+      ],
+      "#robots": [
+        "../node_modules/@nuxtjs/robots/dist/runtime"
+      ],
+      "#robots/*": [
+        "../node_modules/@nuxtjs/robots/dist/runtime/*"
+      ],
+      "#sitemap": [
+        "../node_modules/@nuxtjs/sitemap/dist/runtime"
+      ],
+      "#sitemap/*": [
+        "../node_modules/@nuxtjs/sitemap/dist/runtime/*"
+      ],
+      "#sitemap/server": [
+        "../node_modules/@nuxtjs/sitemap/dist/runtime/server"
+      ],
+      "#sitemap/server/*": [
+        "../node_modules/@nuxtjs/sitemap/dist/runtime/server/*"
+      ],
+      "#link-checker/app": [
+        "../node_modules/nuxt-link-checker/dist/runtime/app"
+      ],
+      "#link-checker/app/*": [
+        "../node_modules/nuxt-link-checker/dist/runtime/app/*"
+      ],
+      "#link-checker/server": [
+        "../node_modules/nuxt-link-checker/dist/runtime/server"
+      ],
+      "#link-checker/server/*": [
+        "../node_modules/nuxt-link-checker/dist/runtime/server/*"
+      ],
+      "#og-image/app": [
+        "../node_modules/nuxt-og-image/dist/runtime/app/disabled"
+      ],
+      "#og-image/app/*": [
+        "../node_modules/nuxt-og-image/dist/runtime/app/disabled/*"
+      ],
+      "#og-image/components": [
+        "../node_modules/nuxt-og-image/dist/runtime/app/disabled/components"
+      ],
+      "@unhead/schema-org/vue": [
+        "../node_modules/nuxt-schema-org/dist/vendor/schema-org-v3/vue"
+      ],
+      "@unhead/schema-org": [
+        "../node_modules/nuxt-schema-org/dist/vendor/schema-org-v3/index"
+      ],
+      "#schema-org/app": [
+        "../node_modules/nuxt-schema-org/dist/runtime/app"
+      ],
+      "#schema-org/app/*": [
+        "../node_modules/nuxt-schema-org/dist/runtime/app/*"
+      ],
+      "#schema-org/server": [
+        "../node_modules/nuxt-schema-org/dist/runtime/server"
+      ],
+      "#schema-org/server/*": [
+        "../node_modules/nuxt-schema-org/dist/runtime/server/*"
+      ],
+      "#schema-org/types": [
+        "../node_modules/nuxt-schema-org/dist/runtime/types"
+      ],
+      "#seo-utils/app": [
+        "../node_modules/nuxt-seo-utils/dist/runtime/app"
+      ],
+      "#seo-utils/app/*": [
+        "../node_modules/nuxt-seo-utils/dist/runtime/app/*"
+      ],
+      "#seo-utils-schema": [
+        "../node_modules/nuxt-seo-utils/dist/runtime/app/composables/schemaOrg"
+      ],
+      "#site-config/app": [
+        "../node_modules/nuxt-site-config/dist/runtime/app"
+      ],
+      "#site-config/app/*": [
+        "../node_modules/nuxt-site-config/dist/runtime/app/*"
+      ],
+      "#site-config/server": [
+        "../node_modules/nuxt-site-config/dist/runtime/server"
+      ],
+      "#site-config/server/*": [
+        "../node_modules/nuxt-site-config/dist/runtime/server/*"
+      ],
+      "#site-config": [
+        "../node_modules/nuxt-site-config/dist/runtime"
+      ],
+      "#site-config/*": [
+        "../node_modules/nuxt-site-config/dist/runtime/*"
+      ],
+      "#skew-protection/app": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/app"
+      ],
+      "#skew-protection/app/*": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/app/*"
+      ],
+      "#skew-protection/server": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/server"
+      ],
+      "#skew-protection/server/*": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/server/*"
+      ],
+      "#skew-protection/bot-detection": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/app/utils/bot-detection-robots"
+      ],
+      "#skew-protection/site-config": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/server/utils/site-config-installed"
+      ],
+      "#skew-protection": [
+        "../node_modules/nuxt-skew-protection/dist/runtime"
+      ],
+      "#skew-protection/*": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/*"
+      ],
+      "nuxt-skew-protection/server": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/server"
+      ],
+      "nuxt-skew-protection/server/*": [
+        "../node_modules/nuxt-skew-protection/dist/runtime/server/*"
+      ],
+      "#nuxtseo/content": [
+        "../node_modules/nuxtseo-shared/dist/runtime/content/none"
+      ],
+      "#app/island-hash": [
+        "../node_modules/nuxt/dist/app/island-hash"
+      ],
+      "#app/island-props": [
+        "../node_modules/nuxt/dist/app/island-props"
+      ],
+      "#app/internal/*": [
+        "../node_modules/nuxt/dist/app/internal/*"
+      ],
+      "#app/types": [
+        "../node_modules/nuxt/dist/app/types"
+      ],
+      "@nuxt/nitro-server/request-types": [
+        "../node_modules/@nuxt/nitro-server/dist/request-types"
+      ]
+    },
+    "lib": [
+      "esnext",
+      "webworker",
+      "dom.iterable"
+    ],
+    "noUncheckedIndexedAccess": true,
+    "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
+    "tsBuildInfoFile": "./cache/typecheck/tsconfig.server.tsbuildinfo"
+  },
+  "include": [
+    "./types/nitro-nuxt.d.ts",
+    "../node_modules/@nuxtjs/seo/runtime/server",
+    "../node_modules/@nuxtjs/seo/dist/runtime/server",
+    "../node_modules/@nuxt/telemetry/runtime/server",
+    "../node_modules/@nuxt/telemetry/dist/runtime/server",
+    "../node_modules/@nuxtjs/robots/runtime/server",
+    "../node_modules/@nuxtjs/robots/dist/runtime/server",
+    "../node_modules/@nuxtjs/sitemap/runtime/server",
+    "../node_modules/@nuxtjs/sitemap/dist/runtime/server",
+    "../node_modules/nuxt-link-checker/runtime/server",
+    "../node_modules/nuxt-link-checker/dist/runtime/server",
+    "../node_modules/nuxt-og-image/runtime/server",
+    "../node_modules/nuxt-og-image/dist/runtime/server",
+    "../node_modules/nuxt-schema-org/runtime/server",
+    "../node_modules/nuxt-schema-org/dist/runtime/server",
+    "../node_modules/nuxt-seo-utils/runtime/server",
+    "../node_modules/nuxt-seo-utils/dist/runtime/server",
+    "../node_modules/nuxt-site-config/runtime/server",
+    "../node_modules/nuxt-site-config/dist/runtime/server",
+    "../node_modules/nuxt-skew-protection/runtime/server",
+    "../node_modules/nuxt-skew-protection/dist/runtime/server",
+    "../node_modules/nuxt-ai-ready/runtime/server",
+    "../node_modules/nuxt-ai-ready/dist/runtime/server",
+    "../node_modules/nuxtseo-shared/runtime/server",
+    "../node_modules/nuxtseo-shared/dist/runtime/server",
+    "../server/**/*",
+    "../shared/**/*.d.ts",
+    "./types/nitro.d.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "../node_modules/nuxt/node_modules",
+    "../node_modules/@nuxtjs/seo/node_modules",
+    "../node_modules/@nuxt/telemetry/node_modules",
+    "../node_modules/@nuxtjs/robots/node_modules",
+    "../node_modules/@nuxtjs/sitemap/node_modules",
+    "../node_modules/nuxt-link-checker/node_modules",
+    "../node_modules/nuxt-og-image/node_modules",
+    "../node_modules/nuxt-schema-org/node_modules",
+    "../node_modules/nuxt-seo-utils/node_modules",
+    "../node_modules/nuxt-site-config/node_modules",
+    "../node_modules/nuxt-skew-protection/node_modules",
+    "../node_modules/nuxt-ai-ready/node_modules",
+    "../node_modules/nuxtseo-shared/node_modules",
+    "../dist"
+  ]
+}

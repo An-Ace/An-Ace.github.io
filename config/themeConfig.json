@@ -1,0 +1,249 @@
+{
+  "$schema": "./themeConfig.schema.json",
+  "demo": {
+    "enabled": false,
+    "buttonLabel": "Customize Demo"
+  },
+  "identity": {
+    "brandText": "Muhammad Nasrulloh",
+    "greetingBig": "Hi",
+    "name": "ANAS",
+    "eyebrow": "I'm",
+    "role": "Creative Technologist",
+    "tagline": "Creative Direction · Interactive Development · Digital Experiences",
+    "languagesLabel": "LANGUAGES",
+    "languages": [
+      "English",
+      "Spanish",
+      "French"
+    ],
+    "personalityLabel": "PERSONALITY",
+    "personality": [
+      "Curious",
+      "Collaborative",
+      "Independent"
+    ],
+    "pillars": [
+      {
+        "eyebrow": " ",
+        "lines": [
+          "WOW",
+          "Design"
+        ]
+      },
+      {
+        "eyebrow": " ",
+        "lines": [
+          "Adaptive",
+          "Soul"
+        ]
+      }
+    ],
+    "archive": {
+      "eyebrow": "ARCHIVE ·",
+      "lines": [
+        "Portfolio"
+      ],
+      "id": "portfolio-archive",
+      "label": "Explore Archive",
+      "url": "https://themeforest.net/"
+    }
+  },
+  "seo": {
+    "title": "Anas | Interactive World Portfolio Nuxt.js Template",
+    "description": "Explore an interactive 2D side-scrolling digital portfolio built with Nuxt 4, Vue 3, TypeScript, and HTML5 Canvas.",
+    "url": "https://example.com/",
+    "ogImage": "https://example.com/og-image.png",
+    "ogImageAlt": "Anas · Interactive World Portfolio Nuxt.js Template",
+    "siteName": "Anas Portfolio",
+    "locale": "en_US",
+    "twitterHandle": "@yourhandle",
+    "author": "Anas",
+    "keywords": "Interactive Portfolio, Creative Technologist, Jamstack Template, Vue 3, Nuxt 4, HTML5 Canvas",
+    "services": [
+      "Creative Direction & Interactive Web Engineering",
+      "Full-Stack Vue / Nuxt & Systems Architecture",
+      "Technical Consulting & Performance Optimization"
+    ]
+  },
+  "colors": {
+    "skyTop": "#f8f9fb",
+    "skyMid": "#e7eaef",
+    "skyBottom": "#d3d9e3",
+    "accentPrimary": "#C8102E",
+    "accentDark": "#8E0B20",
+    "inkPrimary": "#1e293b",
+    "inkMuted": "#8896ab",
+    "groundFill": "#e5e7eb",
+    "groundSubFill": "#cbd5e1",
+    "trackColor": "#C8102E",
+    "mountainFar": "#dce3ec",
+    "mountainMid": "#c8d3e1",
+    "mountainNear": "#dde4ee",
+    "sunColor": "#fde047",
+    "starColor": "#fbbf24",
+    "droneNeutralColor": "#94a3b8"
+  },
+  "atmosphere": {
+    "weatherMode": "sunny",
+    "showSun": true,
+    "sunXRatio": 0.84,
+    "sunY": 105,
+    "sunRadius": 42,
+    "showClouds": true,
+    "cloudSpeed": 10,
+    "showBirds": true,
+    "birdCount": 5,
+    "showLightShafts": true,
+    "mountainLayers": {
+      "far": true,
+      "mid": true,
+      "near": false
+    }
+  },
+  "character": {
+    "preset": "runner-girl",
+    "sitOffsetX": 0,
+    "sitOffsetY": 0,
+    "hairColor": "#dc2626",
+    "outfitColor": "#18181b",
+    "skinColor": "#fed7aa",
+    "accentColor": "#C8102E",
+    "shoeColor": "#ffffff",
+    "modes": {
+      "developer": {
+        "enabled": true,
+        "startX": 1650,
+        "endX": 2750,
+        "label": "DEVELOPER MODE"
+      },
+      "biker": {
+        "enabled": true,
+        "startX": 3150,
+        "endX": 5050,
+        "label": "BIKER MODE"
+      },
+      "runner": {
+        "enabled": true,
+        "startX": 9600,
+        "endX": 11600,
+        "label": "RUNNER MODE"
+      },
+      "superPower": {
+        "enabled": true,
+        "startX": 11600,
+        "endX": 13100,
+        "label": "SUPER GEL!"
+      }
+    }
+  },
+  "companions": {
+    "cat": {
+      "enabled": true,
+      "breed": "persian-tortie",
+      "name": "Luna",
+      "offsetX": 90
+    },
+    "dog": {
+      "enabled": true,
+      "breed": "pomeranian",
+      "name": "Milo",
+      "offsetX": 215
+    },
+    "extra": {
+      "enabled": false,
+      "type": "fox",
+      "name": "Foxy",
+      "offsetX": 330
+    }
+  },
+  "worldObjects": {
+    "worldLength": 15200,
+    "showTrafficLight": true,
+    "showDroneShow": true,
+    "showFinishFlag": true,
+    "showFinishStar": true,
+    "showStravaStats": true,
+    "stravaLabel": "STRAVA"
+  },
+  "cta": {
+    "eyebrow": "AVAILABLE FOR PROJECTS",
+    "label": "HIRE ME",
+    "url": "https://www.upwork.com/",
+    "showReplayButton": true
+  },
+  "skills": [
+    {
+      "name": "Creative Direction & Ideation",
+      "shortLabel": "CREATIVE DIRECTION",
+      "desc": "Shaping original visual concepts and expressive digital directions.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Creative Technical Problem Solving",
+      "shortLabel": "CREATIVE SOLVING",
+      "desc": "Bridging visual craft and engineering constraints with clean solutions.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Visual Storytelling",
+      "shortLabel": "STORYTELLING",
+      "desc": "Turning ideas into playful, cohesive visual narratives and memorable web worlds.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Consulting",
+      "shortLabel": "CONSULTING",
+      "desc": "Strategic technical and creative consulting for digital products and web teams.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Interactive Systems",
+      "shortLabel": "SYSTEMS",
+      "desc": "Scroll-driven animations, canvas rendering, and responsive UX.",
+      "color": "#C8102E"
+    }
+  ],
+  "projects": [
+    {
+      "eyebrow": "Project",
+      "id": "aurora",
+      "title": "Aurora",
+      "subtitle": "Interactive Design System",
+      "description": "A modular design system and motion library crafted for high-contrast, accessible web applications.",
+      "buttonLabel": "View Aurora",
+      "url": "https://github.com/"
+    },
+    {
+      "eyebrow": "Project",
+      "id": "pulse",
+      "title": "Pulse",
+      "subtitle": "Realtime Analytics Studio",
+      "description": "A lightweight Jamstack analytics dashboard engineered for sub-second loading and zero layout shift.",
+      "buttonLabel": "View Pulse",
+      "url": "https://github.com/"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What technologies power this interactive portfolio?",
+      "answer": "This portfolio is built with Nuxt 4, Vue 3, TypeScript, Tailwind CSS v4, SCSS, and a custom 60fps HTML5 Canvas side-scrolling world engine."
+    },
+    {
+      "question": "How do visitors navigate the interactive world?",
+      "answer": "Visitors can scroll vertically with a mouse wheel or trackpad, drag the right-hand progress slider on touch screens, or hold the Left and Right keyboard arrow keys."
+    },
+    {
+      "question": "How can I get in touch for new projects or consulting?",
+      "answer": "Use the Hire Me call-to-action at the finish line or reach out directly through any of the configured social and email links."
+    }
+  ],
+  "contacts": {
+    "email": "hello@example.com",
+    "upwork": "https://www.upwork.com/",
+    "github": "https://github.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "twitter": "https://x.com/",
+    "themeforest": "https://themeforest.net/"
+  }
+}

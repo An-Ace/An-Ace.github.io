@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{M as e,P as t,S as n,_ as r,b as i,t as a}from"#entry";import{r as o,t as s}from"./BayHTacl.js";var c={},l={class:`flex flex-col min-h-screen bg-[#f5f5f7] text-[#141414]`},u={id:`main-content`,class:`flex-grow pt-20`};function d(a,c){return e(),i(`div`,l,[n(o),r(`main`,u,[t(a.$slots,`default`)]),n(s)])}var f=a(c,[[`render`,d]]);export{f as default};

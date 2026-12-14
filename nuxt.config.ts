@@ -1,0 +1,88 @@
+import tailwindcss from '@tailwindcss/vite'
+import themeConfig from './config/themeConfig.json'
+
+const siteUrl = (themeConfig.seo.url || 'https://example.com').replace(/\/+$/, '')
+
+/**
+ * Nuxt 4 Jamstack Configuration
+ * Preconfigured for static export (`bun run generate`) or SSR (`bun run build`),
+ * with automatic sitemap, robots.txt, llms.txt, Open Graph, and Schema.org
+ * driven directly from `config/themeConfig.json`.
+ */
+export default defineNuxtConfig({
+  compatibilityDate: '2024-11-01',
+  devtools: { enabled: false },
+  sourcemap: false,
+
+  modules: ['@nuxtjs/seo'],
+
+  site: {
+    url: siteUrl,
+    name: themeConfig.seo.siteName,
+    description: themeConfig.seo.description,
+    defaultLocale: 'en'
+  },
+
+  robots: {
+    groups: [
+      {
+        userAgent: [
+          '*',
+          'Twitterbot',
+          'LinkedInBot',
+          'facebookexternalhit',
+          'WhatsApp',
+          'GPTBot',
+          'OAI-SearchBot',
+          'PerplexityBot',
+          'ClaudeBot'
+        ],
+        allow: ['/', '/og-image.png', '/llms.txt']
+      }
+    ],
+    sitemap: [`${siteUrl}/sitemap.xml`]
+  },
+
+  // OG image is a static file (see app/pages/index.vue), so dynamic generation is not needed
+  ogImage: { enabled: false },
+
+  // llms.txt is served by server/routes/llms.txt.get.ts; keep @nuxtjs/seo from replacing it
+  aiReady: { enabled: false },
+
+  // Static Jamstack export: no service worker for deploy skew protection
+  skewProtection: { enabled: false },
+
+  sitemap: {
+    strictNuxtContentPaths: false,
+    urls: [{ loc: '/', changefreq: 'weekly', priority: 1.0 }]
+  },
+
+  nitro: {
+    prerender: {
+      routes: ['/', '/llms.txt']
+    }
+  },
+
+  vite: {
+    plugins: [tailwindcss()]
+  },
+
+  css: ['~/assets/css/main.css'],
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      title: themeConfig.seo.title,
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: themeConfig.colors.accentPrimary }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+      ]
+    }
+  }
+})

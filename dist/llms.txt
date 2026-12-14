@@ -1,0 +1,22 @@
+# Mira Portfolio
+
+> Explore an interactive 2D side-scrolling digital portfolio built with Nuxt 4, Vue 3, TypeScript, and HTML5 Canvas.
+
+## Overview
+- **Name:** Mira
+- **Role:** Creative Technologist
+- **Website:** https://example.com/
+- **Languages:** English, Spanish, French
+- **Skills:** Creative Direction & Ideation, Creative Technical Problem Solving, Visual Storytelling, Consulting, Interactive Systems
+
+## Selected Projects
+- **Aurora:** https://github.com/ — Interactive Design System
+- **Pulse:** https://github.com/ — Realtime Analytics Studio
+
+## Connect
+- **Email:** mailto:hello@example.com
+- **Hire / Contact:** https://www.upwork.com/
+- **GitHub:** https://github.com/
+- **LinkedIn:** https://www.linkedin.com/
+- **X (Twitter):** https://x.com/
+- **Upwork:** https://www.upwork.com/
