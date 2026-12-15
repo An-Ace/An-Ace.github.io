@@ -3,12 +3,14 @@ import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { Menu, X, ExternalLink } from '@lucide/vue'
 import { useThemeConfig } from '~/composables/useThemeConfig'
 import { useWorldExperience } from '~/composables/useWorldExperience'
+import { PAGE_NAV } from '~~/config/profile'
 
 const route = useRoute()
 const { themeConfig } = useThemeConfig()
 const { scrollProgress } = useWorldExperience()
-const isAtEnd = computed(() => scrollProgress.value >= 0.88)
-const showHeader = computed(() => route.path !== '/' || isAtEnd.value)
+const isHome = computed(() => route.path === '/')
+// On the interactive world the header grows at the finish line; on content pages it stays compact
+const isAtEnd = computed(() => isHome.value && scrollProgress.value >= 0.88)
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
@@ -16,12 +18,8 @@ const brandLabel = computed(() => themeConfig.identity.brandText || themeConfig.
 const ctaHref = computed(() => themeConfig.cta.url || themeConfig.contacts.upwork || '#')
 const ctaText = computed(() => themeConfig.cta.label || 'Hire Me')
 
-const navLinks = [
-  { label: 'About', href: '/#scene-about' },
-  { label: 'Expertise', href: '/#scene-expertise' },
-  { label: 'Projects', href: '/#scene-projects' },
-  { label: 'Contacts', href: '/#scene-contacts' }
-]
+const navLinks = PAGE_NAV
+const isActive = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 
 const onScroll = () => {
   isScrolled.value = window.scrollY > 24
@@ -48,7 +46,6 @@ onUnmounted(() => {
 <template>
   <header
     class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
-    :class="showHeader ? 'translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-full opacity-0 pointer-events-none'"
   >
     <!-- Accessible Skip Link -->
     <a
@@ -63,9 +60,9 @@ onUnmounted(() => {
       :class="
         isAtEnd
           ? 'py-4 bg-white/95 backdrop-blur-xl shadow-md border-b border-[#141414]/10'
-          : isScrolled
-            ? 'py-1.5 bg-white/70 backdrop-blur-md shadow-xs'
-            : 'py-2 bg-gradient-to-b from-white/55 to-transparent'
+          : isScrolled || !isHome
+            ? 'py-2.5 bg-white/85 backdrop-blur-md shadow-xs border-b border-black/[0.04]'
+            : 'py-2.5 bg-gradient-to-b from-white/55 to-transparent'
       "
     >
       <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
@@ -96,14 +93,21 @@ onUnmounted(() => {
 
         <!-- Desktop Portfolio Navigation -->
         <nav aria-label="Primary Portfolio Navigation" class="hidden md:flex items-center gap-6">
-          <a
+          <NuxtLink
             v-for="item in navLinks"
-            :key="item.href"
-            :href="item.href"
-            class="text-base font-bold text-[#141414]/85 hover:text-[#C8102E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8102E] rounded-md"
+            :key="item.to"
+            :to="item.to"
+            :aria-current="isActive(item.to) ? 'page' : undefined"
+            class="relative text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8102E] rounded-md"
+            :class="isActive(item.to) ? 'text-[#C8102E]' : 'text-[#141414]/85 hover:text-[#C8102E]'"
           >
             {{ item.label }}
-          </a>
+            <span
+              v-if="isActive(item.to)"
+              aria-hidden="true"
+              class="absolute -bottom-1.5 left-0 right-0 mx-auto h-0.5 w-4 rounded-full bg-[#C8102E]"
+            />
+          </NuxtLink>
 
           <a
             :href="ctaHref"
@@ -140,15 +144,17 @@ onUnmounted(() => {
         aria-label="Mobile Portfolio Navigation"
         class="md:hidden bg-white/95 backdrop-blur-xl px-6 py-6 shadow-xl flex flex-col gap-4 border-t border-black/5"
       >
-        <a
+        <NuxtLink
           v-for="item in navLinks"
-          :key="item.href"
-          :href="item.href"
+          :key="item.to"
+          :to="item.to"
+          :aria-current="isActive(item.to) ? 'page' : undefined"
           @click="isMobileMenuOpen = false"
-          class="text-lg font-display font-bold text-[#141414] hover:text-[#C8102E] py-1"
+          class="text-lg font-display font-bold hover:text-[#C8102E] py-1"
+          :class="isActive(item.to) ? 'text-[#C8102E]' : 'text-[#141414]'"
         >
           {{ item.label }}
-        </a>
+        </NuxtLink>
         <a
           :href="ctaHref"
           target="_blank"

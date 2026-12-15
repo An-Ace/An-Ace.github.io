@@ -54,12 +54,18 @@ export default defineNuxtConfig({
 
   sitemap: {
     strictNuxtContentPaths: false,
-    urls: [{ loc: '/', changefreq: 'weekly', priority: 1.0 }]
+    urls: [
+      { loc: '/', changefreq: 'weekly', priority: 1.0 },
+      { loc: '/about', changefreq: 'monthly', priority: 0.8 },
+      { loc: '/career', changefreq: 'monthly', priority: 0.8 },
+      { loc: '/projects', changefreq: 'monthly', priority: 0.8 },
+      { loc: '/contact', changefreq: 'yearly', priority: 0.6 }
+    ]
   },
 
   nitro: {
     prerender: {
-      routes: ['/', '/llms.txt']
+      routes: ['/', '/about', '/career', '/projects', '/contact', '/llms.txt']
     }
   },
 
@@ -81,7 +87,13 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap'
+        }
       ]
     }
   }

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { Link2 } from '@lucide/vue'
 import { useToast } from '~/composables/useToast'
 import { useThemeConfig } from '~/composables/useThemeConfig'
+import { PAGE_NAV } from '~~/config/profile'
 
 const toast = useToast()
 const { themeConfig } = useThemeConfig()
@@ -52,7 +53,29 @@ function copyPageLink() {
         <p>&copy; {{ currentYear }} {{ copyrightOwner }}</p>
       </div>
 
+      <nav aria-label="Footer pages" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-bold">
+        <NuxtLink
+          v-for="item in PAGE_NAV"
+          :key="item.to"
+          :to="item.to"
+          class="hover:text-[#C8102E] transition-colors"
+        >
+          {{ item.label }}
+        </NuxtLink>
+      </nav>
+
       <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-semibold">
+        <template v-if="themeConfig.contacts.whatsapp">
+          <a
+            :href="themeConfig.contacts.whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#C8102E] hover:underline"
+          >
+            WhatsApp
+          </a>
+          <span aria-hidden="true">·</span>
+        </template>
         <template v-if="themeConfig.contacts.upwork">
           <a
             :href="themeConfig.contacts.upwork"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ArrowDown, Award, ExternalLink, Rewind } from '@lucide/vue'
+import { ArrowDown, ArrowRight, Award, ExternalLink, Rewind } from '@lucide/vue'
 import { useWorldExperience, playWorldChime } from '~/composables/useWorldExperience'
 import {
   getCatBreedPalette,
@@ -2479,15 +2479,16 @@ onMounted(() => {
             transform: `translate3d(${Math.round(anchor.startX - worldX * anchor.speed)}px, 0, 0)`
           }"
         >
-          <a
-            :href="anchor.url"
-            target="_blank"
-            rel="noopener noreferrer"
+          <NuxtLink
+            :to="anchor.url"
+            :target="anchor.url.startsWith('/') ? undefined : '_blank'"
+            :rel="anchor.url.startsWith('/') ? undefined : 'noopener noreferrer'"
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141414] hover:bg-[#C8102E] text-white font-display font-bold text-sm sm:text-base uppercase tracking-wider transition-colors shadow-sm"
           >
             <span>{{ anchor.label }}</span>
-            <ExternalLink class="w-4 h-4" aria-hidden="true" />
-          </a>
+            <ArrowRight v-if="anchor.url.startsWith('/')" class="w-4 h-4" aria-hidden="true" />
+            <ExternalLink v-else class="w-4 h-4" aria-hidden="true" />
+          </NuxtLink>
         </div>
 
         <!-- 05 PROJECT STAGE GATES (Semantic sr-only headings; BIG titles render in Canvas BG) -->

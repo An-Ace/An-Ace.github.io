@@ -36,8 +36,18 @@ export default defineEventHandler((event) => {
     }
   }
 
+  lines.push(
+    '',
+    '## Pages',
+    `- **About:** ${siteUrl}/about`,
+    `- **Career:** ${siteUrl}/career`,
+    `- **Projects:** ${siteUrl}/projects`,
+    `- **Contact:** ${siteUrl}/contact`
+  )
+
   const contactEntries: Array<[string, string]> = [
     ['Email', themeConfig.contacts.email ? `mailto:${themeConfig.contacts.email}` : ''],
+    ['WhatsApp', themeConfig.contacts.whatsapp || ''],
     ['Hire / Contact', themeConfig.cta.url || ''],
     ['GitHub', themeConfig.contacts.github || ''],
     ['LinkedIn', themeConfig.contacts.linkedin || ''],

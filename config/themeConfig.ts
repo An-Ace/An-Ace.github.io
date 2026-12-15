@@ -168,6 +168,7 @@ export interface ThemeConfig {
   }>
   contacts: {
     email: string
+    whatsapp?: string
     upwork: string
     github: string
     linkedin: string
