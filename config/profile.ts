@@ -261,6 +261,24 @@ export const profile = {
   }
 }
 
+/** Iconify icon names for tech stack items on /about (rendered via @nuxt/icon). */
+export const SKILL_ICONS: Record<string, string> = {
+  TypeScript: 'logos:typescript-icon',
+  JavaScript: 'logos:javascript',
+  SQL: 'vscode-icons:file-type-sql',
+  'Next.js': 'logos:nextjs-icon',
+  React: 'logos:react',
+  Nuxt: 'logos:nuxt-icon',
+  Vue: 'logos:vue',
+  'Tailwind CSS': 'logos:tailwindcss-icon',
+  'Node.js': 'logos:nodejs-icon',
+  PostgreSQL: 'logos:postgresql',
+  MySQL: 'logos:mysql-icon',
+  MongoDB: 'logos:mongodb-icon',
+  Redis: 'logos:redis',
+  Git: 'logos:git-icon'
+}
+
 export const PAGE_NAV = [
   { label: 'About', to: '/about' },
   { label: 'Career', to: '/career' },

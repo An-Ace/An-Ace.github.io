@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import { ArrowUpRight, Check, Copy, Globe, Mail, MapPin } from '@lucide/vue'
 import PageHero from '~/components/page/PageHero.vue'
 import SectionTitle from '~/components/page/SectionTitle.vue'
-import BrandIcon from '~/components/page/BrandIcon.vue'
 import { profile } from '~~/config/profile'
 import { useThemeConfig } from '~/composables/useThemeConfig'
 import { usePageSeo } from '~/composables/usePageSeo'
@@ -29,8 +28,8 @@ async function copyEmail() {
 }
 
 const socials = [
-  { name: 'GitHub', handle: 'github.com/an-ace', url: profile.contact.github, icon: 'github' as const },
-  { name: 'LinkedIn', handle: 'linkedin.com/in/an-ace', url: profile.contact.linkedin, icon: 'linkedin' as const }
+  { name: 'GitHub', handle: 'github.com/an-ace', url: profile.contact.github, icon: 'simple-icons:github' },
+  { name: 'LinkedIn', handle: 'linkedin.com/in/an-ace', url: profile.contact.linkedin, icon: 'simple-icons:linkedin' }
 ]
 </script>
 
@@ -53,7 +52,7 @@ const socials = [
         <div aria-hidden="true" class="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-emerald-500/30 blur-3xl transition-transform duration-500 group-hover:scale-125" />
         <div class="relative flex items-start justify-between">
           <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 text-white">
-            <BrandIcon name="whatsapp" class="w-6 h-6" />
+            <Icon name="simple-icons:whatsapp" class="w-6 h-6" aria-hidden="true" />
           </span>
           <ArrowUpRight class="w-6 h-6 text-white/50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white" aria-hidden="true" />
         </div>
@@ -97,7 +96,7 @@ const socials = [
         class="group flex items-center gap-5 rounded-3xl bg-white border border-black/[0.07] p-6 hover:border-[#141414]/40 transition-colors"
       >
         <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f5f5f7] text-[#141414]">
-          <BrandIcon :name="social.icon" class="w-6 h-6" />
+          <Icon :name="social.icon" class="w-6 h-6" aria-hidden="true" />
         </span>
         <div class="flex-1 min-w-0">
           <p class="font-display font-extrabold text-lg text-[#141414]">{{ social.name }}</p>

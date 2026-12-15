@@ -14,7 +14,18 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   sourcemap: false,
 
-  modules: ['@nuxtjs/seo'],
+  modules: ['@nuxtjs/seo', '@nuxt/icon'],
+
+  // Iconify icons, rendered as inline SVG and bundled at build time from the
+  // locally installed @iconify-json/* collections (no runtime API calls on static hosting)
+  icon: {
+    mode: 'svg',
+    serverBundle: 'local',
+    clientBundle: {
+      // config/profile.ts holds icon names used dynamically (SKILL_ICONS), so scan it too
+      scan: { globInclude: ['app/**/*.vue', 'config/**/*.ts'] }
+    }
+  },
 
   site: {
     url: siteUrl,

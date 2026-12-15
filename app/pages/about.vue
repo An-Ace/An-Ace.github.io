@@ -3,8 +3,7 @@ import { ArrowRight, Cloud, CodeXml, Database, GraduationCap, Languages, MapPin,
 import PageHero from '~/components/page/PageHero.vue'
 import SectionTitle from '~/components/page/SectionTitle.vue'
 import PageCta from '~/components/page/PageCta.vue'
-import BrandIcon from '~/components/page/BrandIcon.vue'
-import { profile } from '~~/config/profile'
+import { profile, SKILL_ICONS } from '~~/config/profile'
 import { usePageSeo } from '~/composables/usePageSeo'
 
 usePageSeo({
@@ -48,7 +47,7 @@ const strengthIcons = [CodeXml, Cloud, Database, Plug]
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 rounded-full bg-white border border-black/10 hover:border-[#141414] px-5 py-3 font-bold transition-colors"
         >
-          <BrandIcon name="github" class="w-4 h-4" />
+          <Icon name="simple-icons:github" class="w-4 h-4" aria-hidden="true" />
           GitHub
         </a>
         <a
@@ -57,7 +56,7 @@ const strengthIcons = [CodeXml, Cloud, Database, Plug]
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 rounded-full bg-white border border-black/10 hover:border-[#141414] px-5 py-3 font-bold transition-colors"
         >
-          <BrandIcon name="linkedin" class="w-4 h-4" />
+          <Icon name="simple-icons:linkedin" class="w-4 h-4" aria-hidden="true" />
           LinkedIn
         </a>
       </div>
@@ -121,8 +120,14 @@ const strengthIcons = [CodeXml, Cloud, Database, Plug]
             <li
               v-for="item in group.items"
               :key="item"
-              class="rounded-lg bg-[#f5f5f7] border border-black/[0.05] px-3 py-1.5 text-sm font-semibold text-[#141414]"
+              class="inline-flex items-center gap-2 rounded-lg bg-[#f5f5f7] border border-black/[0.05] px-3 py-1.5 text-sm font-semibold text-[#141414]"
             >
+              <Icon
+                v-if="SKILL_ICONS[item]"
+                :name="SKILL_ICONS[item]"
+                class="h-[18px] w-[18px] shrink-0"
+                aria-hidden="true"
+              />
               {{ item }}
             </li>
           </ul>
