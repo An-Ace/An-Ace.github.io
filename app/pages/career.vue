@@ -15,6 +15,18 @@ usePageSeo({
 
 const roles = profile.career
 const companies = new Set(roles.map((r) => r.company)).size
+
+/** Fallback mark for entries without a logo: first letters of the first two words. */
+function initials(name: string) {
+  return name
+    .replace(/^PT\.?\s+/i, '')
+    .replace(/\.[a-z]{2,}$/i, '')
+    .split(/[\s.-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('')
+}
 </script>
 
 <template>
@@ -59,22 +71,41 @@ const companies = new Set(roles.map((r) => r.company)).size
 
           <article class="rounded-3xl bg-white border border-black/[0.07] p-6 sm:p-8 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.4)]">
             <header class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-              <div>
-                <h3 class="font-display font-black text-xl sm:text-2xl tracking-tight text-[#141414]">{{ role.role }}</h3>
-                <p class="mt-1 text-[15px] font-semibold text-[#141414]/75">
-                  {{ role.company }}
-                  <template v-if="role.brand"> · {{ role.brand }}</template>
-                  <a
-                    v-if="role.companyUrl"
-                    :href="role.companyUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ml-1 inline-flex items-center gap-0.5 text-[#C8102E] hover:underline"
-                  >
-                    {{ role.companyUrl.replace(/^https?:\/\//, '') }}
-                    <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </p>
+              <div class="flex items-start gap-4">
+                <span
+                  class="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-black/[0.08] bg-white"
+                >
+                  <img
+                    v-if="role.logo"
+                    :src="role.logo"
+                    :alt="`${role.brand || role.company} logo`"
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-contain"
+                  />
+                  <span v-else aria-hidden="true" class="font-display font-black text-lg text-[#141414]/70">
+                    {{ initials(role.brand || role.company) }}
+                  </span>
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display font-black text-xl sm:text-2xl tracking-tight text-[#141414]">{{ role.role }}</h3>
+                  <p class="mt-1 text-[15px] font-semibold text-[#141414]/75">
+                    {{ role.company }}
+                    <template v-if="role.brand"> · {{ role.brand }}</template>
+                    <a
+                      v-if="role.companyUrl"
+                      :href="role.companyUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ml-1 inline-flex items-center gap-0.5 text-[#C8102E] hover:underline"
+                    >
+                      {{ role.companyUrl.replace(/^https?:\/\//, '') }}
+                      <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </p>
+                </div>
               </div>
               <div class="flex flex-wrap md:justify-end gap-2 shrink-0">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1 text-sm font-bold text-[#141414]/80">
@@ -100,7 +131,24 @@ const companies = new Set(roles.map((r) => r.company)).size
                 :key="product.name"
                 class="rounded-2xl bg-[#f8f9fb] border border-black/[0.05] p-4"
               >
-                <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/[0.06] bg-white"
+                  >
+                    <img
+                      v-if="product.logo"
+                      :src="product.logo"
+                      :alt="`${product.name} logo`"
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-contain"
+                    />
+                    <span v-else aria-hidden="true" class="text-xs font-black text-[#141414]/55">
+                      {{ initials(product.name) }}
+                    </span>
+                  </span>
                   <a
                     v-if="product.url"
                     :href="product.url"
