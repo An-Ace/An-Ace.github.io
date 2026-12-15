@@ -16,6 +16,12 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/seo', '@nuxt/icon'],
 
+  // Page-to-page View Transitions (shared hero title morph). The home page opts out
+  // in its definePageMeta; styles live in assets/scss/main.scss.
+  experimental: {
+    viewTransition: true
+  },
+
   // Iconify icons, rendered as inline SVG and bundled at build time from the
   // locally installed @iconify-json/* collections (no runtime API calls on static hosting)
   icon: {

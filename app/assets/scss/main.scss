@@ -242,6 +242,85 @@ body {
   }
 }
 
+/* ==========================================================================
+   Content-page motion (about, career, projects, contact)
+   Component animations use motion-v presets from app/utils/motion.ts.
+   ========================================================================== */
+:root {
+  /* Spring (stiffness 170, damping 22) sampled into linear(): same feel as SPRING_SOFT */
+  --ease-spring: linear(0, 0.026, 0.087, 0.17, 0.264, 0.36, 0.454, 0.542, 0.621, 0.692, 0.754, 0.806, 0.85, 0.886, 0.916, 0.94, 0.958, 0.972, 0.983, 0.991, 0.997, 1.001, 1.004, 1.005, 1.006, 1.007, 1.006, 1.006, 1.005, 1.005, 1);
+}
+
+/* Lenis smooths the wheel on content pages (app/plugins/lenis.client.ts). Native smooth
+   scrolling would fight it and would also animate the scroll-to-top on every route change. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Page-to-page View Transition: old page fades out, new page rises in on a spring */
+::view-transition-old(root) {
+  animation: 160ms ease-in both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 460ms var(--ease-spring) both vt-rise-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Shared elements: the PageHero eyebrow and title morph in place between pages */
+::view-transition-group(hero-eyebrow),
+::view-transition-group(hero-title) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+/* Keep the text at its natural size (no stretching) while the box changes shape */
+::view-transition-old(hero-eyebrow),
+::view-transition-new(hero-eyebrow),
+::view-transition-old(hero-title),
+::view-transition-new(hero-title) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* Leaving the home page: swap instantly, the canvas world has its own motion */
+html:active-view-transition-type(from-home)::view-transition-group(*),
+html:active-view-transition-type(from-home)::view-transition-old(*),
+html:active-view-transition-type(from-home)::view-transition-new(*) {
+  animation: none;
+}
+
+/* FAQ <details>: animate the height open and closed (browsers without
+   ::details-content simply open instantly, as before) */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-details {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 480ms var(--ease-spring), content-visibility 480ms allow-discrete;
+  }
+
+  .faq-details[open]::details-content {
+    block-size: auto;
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

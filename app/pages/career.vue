@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { ArrowUpRight, Briefcase, Calendar, GraduationCap, Sparkles } from '@lucide/vue'
+import { Motion, useScroll, useSpring } from 'motion-v'
 import PageHero from '~/components/page/PageHero.vue'
 import SectionTitle from '~/components/page/SectionTitle.vue'
 import PageCta from '~/components/page/PageCta.vue'
 import { profile } from '~~/config/profile'
 import { usePageSeo } from '~/composables/usePageSeo'
+import Reveal from '~/components/motion/Reveal.vue'
+import RevealItem from '~/components/motion/RevealItem.vue'
+import { popItem, slideItem, staggerGroup } from '~/utils/motion'
 
 usePageSeo({
   title: 'Career',
@@ -15,6 +20,11 @@ usePageSeo({
 
 const roles = profile.career
 const companies = new Set(roles.map((r) => r.company)).size
+
+// The red timeline rail fills as the work history scrolls past, smoothed by a spring
+const timelineRef = ref<HTMLElement | null>(null)
+const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 0.75', 'end 0.6'] })
+const railProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
 
 /** Fallback mark for entries without a logo: first letters of the first two words. */
 function initials(name: string) {
@@ -36,38 +46,53 @@ function initials(name: string) {
       title="Where I've worked and what I shipped"
       lead="About 3 years of building and running web products, from backend intern to backend team lead to owning fullstack and DevOps."
     >
-      <dl class="flex flex-wrap gap-3">
-        <div class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] px-5 py-3">
+      <Reveal as="dl" immediate :stagger="0.08" :delay="0.3" class="flex flex-wrap gap-3">
+        <RevealItem :variants="popItem" class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] px-5 py-3">
           <dt class="text-xs font-bold uppercase tracking-wider text-[#141414]/50">Roles</dt>
           <dd class="font-display font-black text-2xl text-[#141414]">{{ roles.length }}</dd>
-        </div>
-        <div class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] px-5 py-3">
+        </RevealItem>
+        <RevealItem :variants="popItem" class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] px-5 py-3">
           <dt class="text-xs font-bold uppercase tracking-wider text-[#141414]/50">Companies</dt>
           <dd class="font-display font-black text-2xl text-[#141414]">{{ companies }}</dd>
-        </div>
-        <div class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] px-5 py-3">
+        </RevealItem>
+        <RevealItem :variants="popItem" class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] px-5 py-3">
           <dt class="text-xs font-bold uppercase tracking-wider text-[#141414]/50">Since</dt>
           <dd class="font-display font-black text-2xl text-[#141414]">Dec 2023</dd>
-        </div>
-      </dl>
+        </RevealItem>
+      </Reveal>
     </PageHero>
 
     <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
       <SectionTitle eyebrow="Experience" title="Work history" desc="Most recent first. Products link to their live sites where they're public." />
 
-      <ol class="relative">
-        <!-- Timeline rail -->
+      <ol ref="timelineRef" class="relative">
+        <!-- Timeline rail: grey track plus a red fill that follows scroll progress -->
         <span aria-hidden="true" class="absolute left-[15px] sm:left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-[#C8102E] via-black/15 to-black/5" />
+        <Motion
+          as="span"
+          aria-hidden="true"
+          class="absolute left-[14px] sm:left-[18px] top-2 bottom-2 w-[3px] origin-top rounded-full bg-[#C8102E]"
+          :style="{ scaleY: railProgress }"
+        />
 
-        <li v-for="(role, i) in roles" :key="`${role.company}-${role.role}`" class="relative pl-12 sm:pl-16 pb-10 last:pb-0">
+        <!-- Each entry slides in from the rail; its dot pops and its products follow -->
+        <Reveal
+          v-for="(role, i) in roles"
+          :key="`${role.company}-${role.role}`"
+          as="li"
+          :variants="slideItem"
+          class="relative pl-12 sm:pl-16 pb-10 last:pb-0"
+        >
           <!-- Dot -->
-          <span
+          <RevealItem
+            as="span"
+            :variants="popItem"
             aria-hidden="true"
             class="absolute left-0 top-1 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border-4 border-[#f5f5f7]"
             :class="i === 0 ? 'bg-[#C8102E] text-white' : 'bg-white text-[#141414] ring-1 ring-black/10'"
           >
             <Briefcase class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-          </span>
+          </RevealItem>
 
           <article class="rounded-3xl bg-white border border-black/[0.07] p-6 sm:p-8 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.4)]">
             <header class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
@@ -125,10 +150,11 @@ function initials(name: string) {
               {{ role.note }}
             </p>
 
-            <ul class="mt-6 grid sm:grid-cols-2 gap-3">
-              <li
+            <RevealItem as="ul" :variants="staggerGroup(0.07, 0.2)" class="mt-6 grid sm:grid-cols-2 gap-3">
+              <RevealItem
                 v-for="product in role.products"
                 :key="product.name"
+                as="li"
                 class="rounded-2xl bg-[#f8f9fb] border border-black/[0.05] p-4"
               >
                 <div class="flex items-center gap-3">
@@ -169,16 +195,16 @@ function initials(name: string) {
                   <Sparkles class="w-3.5 h-3.5" aria-hidden="true" />
                   {{ product.highlight }}
                 </p>
-              </li>
-            </ul>
+              </RevealItem>
+            </RevealItem>
           </article>
-        </li>
+        </Reveal>
       </ol>
     </section>
 
     <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
       <SectionTitle eyebrow="Education" title="Where I studied" />
-      <div class="flex flex-col sm:flex-row sm:items-center gap-5 rounded-3xl bg-white border border-black/[0.07] p-6 sm:p-8">
+      <Reveal class="flex flex-col sm:flex-row sm:items-center gap-5 rounded-3xl bg-white border border-black/[0.07] p-6 sm:p-8">
         <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#C8102E]/10 text-[#C8102E]">
           <GraduationCap class="w-7 h-7" aria-hidden="true" />
         </span>
@@ -190,7 +216,7 @@ function initials(name: string) {
           <Calendar class="w-3.5 h-3.5" aria-hidden="true" />
           {{ profile.education.period }}
         </span>
-      </div>
+      </Reveal>
     </section>
 
     <PageCta title="Want this experience on your team?" />

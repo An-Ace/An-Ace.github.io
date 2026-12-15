@@ -261,22 +261,58 @@ export const profile = {
   }
 }
 
-/** Iconify icon names for tech stack items on /about (rendered via @nuxt/icon). */
+/**
+ * Iconify icon names for tech stack, integration and project stack items
+ * (rendered via @nuxt/icon on /about and /projects). Prefer the "SVG Logos"
+ * set (logos:); other sets only fill in brands that set does not have.
+ * Items without an entry render as plain text.
+ */
 export const SKILL_ICONS: Record<string, string> = {
+  // Languages
   TypeScript: 'logos:typescript-icon',
   JavaScript: 'logos:javascript',
+  Go: 'logos:go',
   SQL: 'vscode-icons:file-type-sql',
+  // Frontend
   'Next.js': 'logos:nextjs-icon',
   React: 'logos:react',
   Nuxt: 'logos:nuxt-icon',
   Vue: 'logos:vue',
   'Tailwind CSS': 'logos:tailwindcss-icon',
+  'Framer Motion': 'devicon:framermotion',
+  // Backend & runtime
   'Node.js': 'logos:nodejs-icon',
+  Bun: 'logos:bun',
+  NestJS: 'logos:nestjs',
+  Webhooks: 'logos:webhooks',
+  'Better Auth': 'thesvg-color:better-auth-light',
+  // Databases & ORM
   PostgreSQL: 'logos:postgresql',
+  Supabase: 'logos:supabase-icon',
   MySQL: 'logos:mysql-icon',
   MongoDB: 'logos:mongodb-icon',
   Redis: 'logos:redis',
-  Git: 'logos:git-icon'
+  'Drizzle ORM': 'logos:drizzle-orm-icon',
+  // DevOps & cloud
+  Docker: 'logos:docker-icon',
+  Kubernetes: 'logos:kubernetes',
+  Nginx: 'logos:nginx',
+  Dokploy: 'logos:dokploy',
+  'Linux VPS': 'logos:linux-tux',
+  Vercel: 'logos:vercel-icon',
+  'GitHub Actions': 'logos:github-actions',
+  // Version control
+  Git: 'logos:git-icon',
+  SVN: 'logos:subversion',
+  GitHub: 'logos:github-icon',
+  // Integrations
+  'WhatsApp Business API (Official)': 'logos:whatsapp-icon',
+  'WhatsApp Gateway': 'logos:whatsapp-icon',
+  QRIS: 'thesvg-color:qris',
+  Xendit: 'thesvg-color:xendit',
+  Stripe: 'simple-icons:stripe',
+  PayPal: 'logos:paypal',
+  n8n: 'logos:n8n-icon'
 }
 
 export const PAGE_NAV = [

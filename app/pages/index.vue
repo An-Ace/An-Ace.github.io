@@ -6,6 +6,12 @@ import InteractiveWorldStage from '~/components/world/InteractiveWorldStage.vue'
 import ThemeCustomizerPanel from '~/components/world/ThemeCustomizerPanel.vue'
 import { useThemeConfig } from '~/composables/useThemeConfig'
 
+// The canvas world keeps its own motion: no View Transition into the home page, and an
+// instant swap out of it (the 'from-home' type turns the crossfade off in main.scss)
+definePageMeta({
+  viewTransition: { enabled: false, fromTypes: ['from-home'] }
+})
+
 const { themeConfig } = useThemeConfig()
 
 const SITE_URL = (themeConfig.seo.url || 'https://example.com').replace(/\/+$/, '')
