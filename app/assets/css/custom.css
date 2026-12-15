@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Master Theme Stylesheet (SCSS Source -> Compiled to assets/css/custom.css)
+   Run `npm run scss` or `npm run scss:watch` after editing this file.
+   ========================================================================== */
+@theme {
+  --font-sans: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-brand-red: #C8102E;
+  --color-brand-dark: #141414;
+  --color-brand-light: #f5f5f7;
+  --ui-bg: #f5f5f7;
+  --ui-surface: #ffffff;
+  --ui-text: #141414;
+  --ui-muted: #4b5563;
+  --ui-border: rgba(20, 20, 20, 0.08);
+  --ui-radius-sm: 0.75rem;
+  --ui-radius-md: 1rem;
+  --ui-radius-lg: 1.5rem;
+  --ui-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.16);
+  --ui-shadow-soft: 0 4px 18px -10px rgba(15, 23, 42, 0.12);
+  --animate-signal-loop: signal-loop 2s cubic-bezier(0.25, 0, 0, 1) infinite;
+  --animate-signal-inner: signal-inner 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  @keyframes signal-loop {
+    0% {
+      box-shadow: 0 0 0 0px rgba(200, 16, 46, 0.6);
+    }
+    100% {
+      box-shadow: 0 0 0 10px rgba(200, 16, 46, 0);
+    }
+  }
+  @keyframes signal-inner {
+    0%, 100% {
+      background-color: #C8102E;
+      box-shadow: inset 0 0 0px 0px rgba(255, 255, 255, 0.2), 0 10px 15px -3px rgba(200, 16, 46, 0.3);
+    }
+    50% {
+      background-color: #A00D24;
+      box-shadow: inset 0 0 20px 6px rgba(255, 255, 255, 0.25), 0 10px 15px -3px rgba(200, 16, 46, 0.3);
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* Base Document & Typography */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Layout Containers & Shared Editorial Components */
+.app-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .app-container {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .app-container {
+    padding-inline: 2rem;
+  }
+}
+
+.app-section {
+  margin-bottom: 3rem;
+}
+
+.app-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.2rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--ui-text);
+  margin-bottom: 0.65rem;
+}
+
+.app-section-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ui-muted);
+  max-width: 65ch;
+}
+
+.app-card {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-soft);
+  padding: 1.5rem;
+}
+
+.app-metric-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(20, 20, 20, 0.55);
+  font-weight: 700;
+}
+
+.app-metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.8rem + 0.8vw, 2.6rem);
+  line-height: 1;
+  font-weight: 800;
+  color: var(--ui-text);
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.app-table thead tr {
+  background: #f8f9fa;
+  color: rgba(20, 20, 20, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+}
+.app-table th,
+.app-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+.app-table tbody tr:hover {
+  background: rgba(20, 20, 20, 0.02);
+}
+
+/* Route & Page Transitions */
+.page-enter-active {
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.page-leave-active {
+  transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.route-loader-fade-enter-active,
+.route-loader-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.route-loader-fade-enter-from,
+.route-loader-fade-leave-to {
+  opacity: 0;
+}
+
+/* Custom Brand Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-red);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a00d25;
+}
+
+/* Toast Notifications */
+:root {
+  --toastify-font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --toastify-text-color-light: #141414;
+}
+
+.Toastify__toast,
+.Toastify__toast-body {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #141414 !important;
+}
+
+.Toastify__toast {
+  border-radius: 8px !important;
+  border: 1px solid rgba(20, 20, 20, 0.05) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Mobile Touch Target Centering */
+@media (max-width: 767px) {
+  button,
+  [role=button],
+  a[class*=btn-],
+  .audit-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+/* ==========================================================================
+   Content-page motion (about, career, projects, contact)
+   Component animations use motion-v presets from app/utils/motion.ts.
+   ========================================================================== */
+:root {
+  /* Spring (stiffness 170, damping 22) sampled into linear(): same feel as SPRING_SOFT */
+  --ease-spring: linear(0, 0.026, 0.087, 0.17, 0.264, 0.36, 0.454, 0.542, 0.621, 0.692, 0.754, 0.806, 0.85, 0.886, 0.916, 0.94, 0.958, 0.972, 0.983, 0.991, 0.997, 1.001, 1.004, 1.005, 1.006, 1.007, 1.006, 1.006, 1.005, 1.005, 1);
+}
+
+/* Lenis smooths the wheel on content pages (app/plugins/lenis.client.ts). Native smooth
+   scrolling would fight it and would also animate the scroll-to-top on every route change. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Page-to-page View Transition: old page fades out, new page rises in on a spring */
+::view-transition-old(root) {
+  animation: 160ms ease-in both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 460ms var(--ease-spring) both vt-rise-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+/* The fixed header is its own layer: no fade or rise, so only its live content moves
+   (the nav underline slides on a spring, see AppHeader.vue) */
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Shared elements: the PageHero eyebrow and title morph in place between pages */
+::view-transition-group(hero-eyebrow),
+::view-transition-group(hero-title) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+/* Keep the text at its natural size (no stretching) while the box changes shape */
+::view-transition-old(hero-eyebrow),
+::view-transition-new(hero-eyebrow),
+::view-transition-old(hero-title),
+::view-transition-new(hero-title) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* Leaving the home page: swap instantly, the canvas world has its own motion */
+html:active-view-transition-type(from-home)::view-transition-group(*),
+html:active-view-transition-type(from-home)::view-transition-old(*),
+html:active-view-transition-type(from-home)::view-transition-new(*) {
+  animation: none;
+}
+
+/* FAQ <details>: animate the height open and closed (browsers without
+   ::details-content simply open instantly, as before) */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-details {
+    interpolate-size: allow-keywords;
+  }
+  .faq-details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 480ms var(--ease-spring), content-visibility 480ms allow-discrete;
+  }
+  .faq-details[open]::details-content {
+    block-size: auto;
+  }
+}
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bounce,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

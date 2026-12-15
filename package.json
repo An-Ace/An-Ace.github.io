@@ -1,42 +1,37 @@
 {
-    "name": "react-portfolio-template-by-ryan-balieiro",
-    "private": true,
-    "version": "2.0.3",
-    "type": "module",
-    "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "lint": "eslint .",
-        "preview": "vite preview",
-        "deploy": "gh-pages -d dist",
-        "resume:make:article": "node npm/npm-resume-new-article.js",
-        "resume:clear": "node npm/npm-resume-clear.js",
-        "images:to-webp": "node npm/npm-convert-images-to-webp.js"
-    },
-    "dependencies": {
-        "@emailjs/browser": "^4.4.1",
-        "@fortawesome/fontawesome-free": "^6.6.0",
-        "bootstrap": "^5.3.3",
-        "primeicons": "^7.0.0",
-        "react": "^18.3.1",
-        "react-bootstrap": "^2.10.4",
-        "react-dom": "^18.3.1",
-        "smooth-scrollbar": "^8.8.4",
-        "swiper": "^11.1.14"
-    },
-    "devDependencies": {
-        "@eslint/js": "^9.9.0",
-        "@types/react": "^18.3.3",
-        "@types/react-dom": "^18.3.0",
-        "@vitejs/plugin-react": "^4.3.1",
-        "eslint": "^9.9.0",
-        "eslint-plugin-react": "^7.35.0",
-        "eslint-plugin-react-hooks": "^5.1.0-rc.0",
-        "eslint-plugin-react-refresh": "^0.4.9",
-        "gh-pages": "^6.3.0",
-        "globals": "^15.9.0",
-        "sass-embedded": "^1.78.0",
-        "sharp": "^0.34.5",
-        "vite": "^6.3.5"
-    }
+  "name": "interactive-world-jamstack-portfolio",
+  "version": "2.1.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "bun --bun nuxt dev",
+    "build": "bun --bun nuxt build",
+    "generate": "bun --bun nuxt generate",
+    "preview": "bun --bun nuxt preview",
+    "scss": "sass app/assets/scss/main.scss app/assets/css/custom.css --no-source-map",
+    "scss:watch": "sass --watch app/assets/scss/main.scss app/assets/css/custom.css",
+    "postinstall": "bun --bun nuxt prepare"
+  },
+  "devDependencies": {
+    "@iconify-json/devicon": "^1.2.91",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@iconify-json/thesvg-color": "^1.2.37",
+    "@iconify-json/vscode-icons": "^1.2.106",
+    "@nuxt/icon": "^2.6.5",
+    "sass": "^1.109.0"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.91.0",
+    "@nuxtjs/seo": "^6.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "lenis": "^1.3.30",
+    "motion-v": "^2.14.1",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "vue3-toastify": "^0.2.9"
+  }
 }
