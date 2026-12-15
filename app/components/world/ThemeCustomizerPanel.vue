@@ -26,7 +26,7 @@ const showCustomizer = computed(
 const toast = useToast()
 const isOpen = ref(false)
 const activeTab = ref<'presets' | 'character' | 'weather' | 'companions' | 'colors' | 'text'>('presets')
-const activePresetId = ref('mira-classic')
+const activePresetId = ref('anas-classic')
 
 const characterPresets: Array<{ id: CharacterPreset; label: string }> = [
   { id: 'runner-girl', label: 'Runner Girl' },

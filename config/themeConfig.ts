@@ -237,8 +237,8 @@ export interface DemoPreset {
 /** One-click full-world presets for the ThemeForest Live Customizer */
 export const DEMO_WORLD_PRESETS: DemoPreset[] = [
   {
-    id: 'mira-classic',
-    name: 'Mira Classic',
+    id: 'anas-classic',
+    name: 'Anas Classic',
     badge: 'Default',
     characterPreset: 'runner-girl',
     hairColor: '#dc2626',

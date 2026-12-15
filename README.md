@@ -1,4 +1,4 @@
-# Mira - Interactive World Portfolio Nuxt.js Template
+# Anas - Interactive World Portfolio
 
 Scroll-driven 2D side-scrolling interactive portfolio template built with **Nuxt 4, Vue 3, TypeScript, Tailwind CSS v4, SCSS, and HTML5 Canvas**.
 

@@ -79,7 +79,7 @@ const projectGates = computed(() =>
 
 const themeForestArchive = computed(() => themeConfig.identity.archive)
 
-const miraScreenX = computed(() => Math.min(260, Math.max(110, viewportW.value * 0.2)))
+const charScreenX = computed(() => Math.min(260, Math.max(110, viewportW.value * 0.2)))
 
 const formattedTime = computed(() => {
   const s = Math.max(0, Math.round(elapsedSec.value))
@@ -126,7 +126,7 @@ const onTrackPointerUp = () => {
 
 // Helper to compute horizontal screen offset anchored at itemWorldX with mountain-like parallax rate
 const getScreenX = (itemWorldX: number, parallaxRate = 1) => {
-  return miraScreenX.value + (itemWorldX - worldX.value) * parallaxRate
+  return charScreenX.value + (itemWorldX - worldX.value) * parallaxRate
 }
 
 const getGroundY = (h: number) => Math.round(h - Math.max(124, Math.min(165, h * 0.19)))
@@ -400,7 +400,7 @@ function spawnBurst(x: number, y: number, count = 18) {
   halos.push({ x, y, r: 10, maxR: 86, color: '#fbbf24', life: 1 })
 }
 
-interface MiraGear {
+interface CharacterGear {
   hasVestAndGlasses: boolean
   usingGel: boolean
   powerScale: number
@@ -408,7 +408,7 @@ interface MiraGear {
   sitting?: boolean
 }
 
-function drawMiraGirl(
+function drawCharacter(
   ctx: CanvasRenderingContext2D,
   x: number,
   groundY: number,
@@ -416,7 +416,7 @@ function drawMiraGirl(
   speed: number,
   dir: 1 | -1,
   time: number,
-  gear: MiraGear
+  gear: CharacterGear
 ) {
   ctx.save()
   ctx.translate(x, groundY)
@@ -1236,7 +1236,7 @@ function drawModeBubbleAndShine(
   ctx.save()
   ctx.translate(x, y)
 
-  // Shining aura ring around Mira
+  // Shining aura ring around the character
   const aura = ctx.createRadialGradient(0, -45, 12, 0, -45, 76)
   aura.addColorStop(0, accent)
   aura.addColorStop(1, 'rgba(255,255,255,0)')
@@ -1245,7 +1245,7 @@ function drawModeBubbleAndShine(
   ctx.arc(0, -45, 76 + Math.sin(time * 5) * 4, 0, Math.PI * 2)
   ctx.fill()
 
-  // Crisp Comic Speech Bubble floating to top-right of Mira
+  // Crisp Comic Speech Bubble floating to top-right of the character
   const floatY = -124 + Math.sin(time * 3.8) * 3.5
   const bw = Math.max(122, label.length * 8.4 + 26)
   const bx = 24
@@ -1666,7 +1666,7 @@ onMounted(() => {
       elapsedSec.value = Math.max(1, (endMs - runStartMs.value) / 1000)
     }
 
-    // Collect skill coins as Mira passes them with a shining burst!
+    // Collect skill coins as the character passes them with a shining burst!
     skillItems.value.forEach((item, idx) => {
       if (!poppedCoins.value[idx] && worldX.value >= item.worldX - 40) {
         poppedCoins.value[idx] = true
@@ -1717,9 +1717,9 @@ onMounted(() => {
       return env * (Math.sin(wx * 0.0028) * 38 + Math.cos(wx * 0.0014) * 16)
     }
 
-    const miraSlope = (getTerrainY(worldX.value + 16) - getTerrainY(worldX.value - 16)) / 32
+    const charSlope = (getTerrainY(worldX.value + 16) - getTerrainY(worldX.value - 16)) / 32
 
-    // Scroll-Controlled Intro Camera: Stay locked on first scene while Red->Yellow->Green plays and Mira enters from left
+    // Scroll-Controlled Intro Camera: Stay locked on first scene while Red->Yellow->Green plays and the character enters from left
     const inFossilArchive = worldX.value >= 6600 && worldX.value <= 7750
     const inFinish = smoothScrollP > 0.92
     const bikerMode = themeConfig.character.modes.biker
@@ -1900,7 +1900,7 @@ onMounted(() => {
     ctx.textAlign = 'left'
 
     const gap = Math.max(200, w * 0.26)
-    let cursorX = isMobile ? 20 : Math.max(24, miraScreenX.value - 90)
+    let cursorX = isMobile ? 20 : Math.max(24, charScreenX.value - 90)
     const laidOutHeadlines = rawBgHeadlines.map((item) => {
       const eyebrowSize = Math.round(Math.max(22, Math.min(48, item.sizePx * 0.16)))
       ctx.font = `800 ${eyebrowSize}px system-ui, -apple-system, sans-serif`
@@ -1917,7 +1917,7 @@ onMounted(() => {
     // and the final headline finishes scrolling past before reaching the finish star.
     const lastEndX = cursorX - gap
     const finishTravelX = WORLD_LENGTH.value * 0.85
-    const minSpeed = Math.max(0.45, (lastEndX - miraScreenX.value * 0.5) / finishTravelX)
+    const minSpeed = Math.max(0.45, (lastEndX - charScreenX.value * 0.5) / finishTravelX)
     const maxSpeed = minSpeed + 0.12
     const countMinusOne = Math.max(1, laidOutHeadlines.length - 1)
 
@@ -1939,7 +1939,7 @@ onMounted(() => {
       bgProjectAnchors.value = nextProjectAnchors
     }
 
-    // Sequence Step 1: Big "HI," starts above ground; small "I'm" + huge "MIRA" (idx === 1) starts underground and slides up on scroll (0.002 -> 0.042)
+    // Sequence Step 1: Big "HI," starts above ground; small "I'm" + huge "ANAS" (idx === 1) starts underground and slides up on scroll (0.002 -> 0.042)
     const introRiseT = Math.min(1, Math.max(0, (smoothScrollP - 0.002) / 0.04))
     const easeIntro = introRiseT * introRiseT * (3 - 2 * introRiseT)
     const introOffsetY = (1 - easeIntro) * (Math.round(laidOutHeadlines[1].sizePx * 0.78) + 60)
@@ -1953,7 +1953,7 @@ onMounted(() => {
         activeHeadlineBoxes.push([bx - 60, bx + bh.blockW + 60])
         const lineStep = Math.round(bh.sizePx * 0.94)
         const triggerX = isMobile ? bx + bh.blockW * 0.58 : bx + bh.blockW * 0.15
-        const passDist = Math.max(0, miraScreenX.value - 40 - triggerX)
+        const passDist = Math.max(0, charScreenX.value - 40 - triggerX)
         const passT = Math.min(1, passDist / Math.max(260, bh.blockW * 0.78))
         const slideDownY = passT * passT * (3 - 2 * passT) * 280
         const introY = idx === 1 ? introOffsetY : 0
@@ -1972,15 +1972,15 @@ onMounted(() => {
           // Big "HI," standing above ground in the opening scene
           ctx.fillStyle = themeConfig.colors.inkPrimary
         } else if (idx === 1) {
-          // Small "I'm" dark + huge "MIRA" accent red rising from underground
+          // Small "I'm" dark + huge "ANAS" in accent red rising from underground
           const imT = (smoothScrollP - 0.008) / 0.016
-          const miraT = (smoothScrollP - 0.022) / 0.016
+          const nameT = (smoothScrollP - 0.022) / 0.016
           if (bh.eyebrow) {
             ctx.font = `800 ${bh.eyebrowSize}px system-ui, -apple-system, sans-serif`
             ctx.fillStyle = lerpRgb([166, 178, 194], [30, 41, 59], imT)
             ctx.fillText(bh.eyebrow, bx, eyebrowY)
           }
-          ctx.fillStyle = lerpRgb([136, 150, 171], [200, 16, 46], miraT)
+          ctx.fillStyle = lerpRgb([136, 150, 171], [200, 16, 46], nameT)
         } else {
           // Sequential reveal as each road headline enters view: small eyebrow dark -> main headline accent red
           const eyebrowT = (w * 0.88 - bx) / Math.max(200, w * 0.24)
@@ -2122,7 +2122,7 @@ onMounted(() => {
     const startSx = -w * 0.5
     const endSx = w * 1.5
     const sampleGroundY = (sx: number) => {
-      const wx = worldX.value + (sx - miraScreenX.value)
+      const wx = worldX.value + (sx - charScreenX.value)
       let yOff = getTerrainY(wx)
       for (let i = 0; i < activeHeadlineBoxes.length; i++) {
         const [boxL, boxR] = activeHeadlineBoxes[i]
@@ -2243,8 +2243,8 @@ onMounted(() => {
     // Character Modes (ranges & labels configured via themeConfig.character.modes; steady running speed on Super Gel)
     const mCfg = themeConfig.character.modes
     const powerScale = 1
-    const miraY = sampleGroundY(miraScreenX.value)
-    const flatMiraSlope = (sampleGroundY(miraScreenX.value + 16) - sampleGroundY(miraScreenX.value - 16)) / 32
+    const charY = sampleGroundY(charScreenX.value)
+    const flatCharSlope = (sampleGroundY(charScreenX.value + 16) - sampleGroundY(charScreenX.value - 16)) / 32
 
     // Mode Speech Bubble & Shining Aura around Character
     const activeMode = mCfg.superPower.enabled && worldX.value >= mCfg.superPower.startX && worldX.value < mCfg.superPower.endX
@@ -2258,19 +2258,19 @@ onMounted(() => {
             : null
 
     if (activeMode) {
-      drawModeBubbleAndShine(ctx, miraScreenX.value, miraY, activeMode.label, activeMode.accent, elapsed)
+      drawModeBubbleAndShine(ctx, charScreenX.value, charY, activeMode.label, activeMode.accent, elapsed)
     }
 
-    // First scene: Character stands on top of "H" of "Hi" (laidOutHeadlines[0]) while "I'm MIRA" rises from underground, then jumps & runs
+    // First scene: Character stands on top of "H" of "Hi" (laidOutHeadlines[0]) while "I'm ANAS" rises from underground, then jumps & runs
     // First scene: Character stands on the ground right in front of "Hi" (optional offset via sitOffsetX/Y)
     const introOffsetLerp = Math.max(0, 1 - worldX.value / 300)
-    const miraDrawX = miraScreenX.value + (themeConfig.character.sitOffsetX ?? 0) * introOffsetLerp
-    const miraDrawY = miraY + (themeConfig.character.sitOffsetY ?? 0) * introOffsetLerp
+    const charDrawX = charScreenX.value + (themeConfig.character.sitOffsetX ?? 0) * introOffsetLerp
+    const charDrawY = charY + (themeConfig.character.sitOffsetY ?? 0) * introOffsetLerp
 
     ctx.save()
-    ctx.translate(miraDrawX, miraDrawY)
-    ctx.rotate(Math.atan(flatMiraSlope) * 0.65)
-    drawMiraGirl(ctx, 0, 0, stridePhase, speed, facing.value, elapsed, {
+    ctx.translate(charDrawX, charDrawY)
+    ctx.rotate(Math.atan(flatCharSlope) * 0.65)
+    drawCharacter(ctx, 0, 0, stridePhase, speed, facing.value, elapsed, {
       hasVestAndGlasses: mCfg.runner.enabled && worldX.value >= mCfg.runner.startX,
       usingGel: mCfg.superPower.enabled && worldX.value >= mCfg.superPower.startX && worldX.value <= mCfg.superPower.startX + 800,
       powerScale,
@@ -2296,13 +2296,13 @@ onMounted(() => {
                   : 'bulb'
       drawDroneShow(
         ctx,
-        miraDrawX,
-        miraDrawY - (isMobile ? 115 : 132),
+        charDrawX,
+        charDrawY - (isMobile ? 115 : 132),
         smoothScrollP,
         elapsed,
         w,
-        miraDrawX,
-        miraDrawY - (isMobile ? 115 : 132),
+        charDrawX,
+        charDrawY - (isMobile ? 115 : 132),
         droneShape
       )
     }
@@ -2310,8 +2310,8 @@ onMounted(() => {
     // Spawn shining star-sparks & dust right behind the character's legs above the ground track
     if (speed >= 5 && Math.random() < 0.75) {
       sparks.push({
-        x: miraDrawX - facing.value * 16,
-        y: miraDrawY - 8 - Math.random() * 18,
+        x: charDrawX - facing.value * 16,
+        y: charDrawY - 8 - Math.random() * 18,
         vx: -facing.value * (1.8 + Math.random() * 2.2),
         vy: -0.9 - Math.random() * 1.5,
         size: 2.6 + Math.random() * 2.4,
@@ -2389,7 +2389,7 @@ onMounted(() => {
     ctx.restore()
   }
 
-  // Keyboard Left / Right arrows move Mira smoothly backward or forward
+  // Keyboard Left / Right arrows move the character smoothly backward or forward
   const onKeyDown = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement | null)?.closest('input, textarea, select')) return
     if (e.key === 'ArrowRight') {
@@ -2449,7 +2449,7 @@ onMounted(() => {
 
       <!-- Horizontal-Scrolling Minimal Game Elements (Right -> Left, Zero Overlap) -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <!-- 01 START BEAT: sr-only H1 (Bouncy drone scroll-arrow & Giant MIRA render in Canvas) -->
+        <!-- 01 START BEAT: sr-only H1 (Bouncy drone scroll-arrow & giant "ANAS" render in Canvas) -->
         <h1 class="sr-only">
           {{ themeConfig.identity.name }}
         </h1>
