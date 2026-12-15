@@ -7,6 +7,7 @@ import { SPRING_POP, SPRING_SNAPPY } from '~/utils/motion'
 import { useThemeConfig } from '~/composables/useThemeConfig'
 import { useWorldExperience } from '~/composables/useWorldExperience'
 import { PAGE_NAV } from '~~/config/profile'
+import BrandMark from '~/components/BrandMark.vue'
 
 const route = useRoute()
 const { themeConfig } = useThemeConfig()
@@ -148,16 +149,10 @@ onUnmounted(() => {
           :aria-label="`${brandLabel} Home`"
           @click="isMobileMenuOpen = false"
         >
-          <div class="relative flex h-4 w-4 items-center justify-center" aria-hidden="true">
-            <span
-              class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-45"
-              :style="{ backgroundColor: themeConfig.colors.accentPrimary, animationDuration: '3s' }"
-            ></span>
-            <span
-              class="relative inline-flex rounded-full h-2.5 w-2.5"
-              :style="{ backgroundColor: themeConfig.colors.accentPrimary }"
-            ></span>
-          </div>
+          <BrandMark
+            class="transition-all duration-300 group-hover:-rotate-6"
+            :class="isAtEnd ? 'h-7 w-7 sm:h-8 sm:w-8' : 'h-6 w-6 sm:h-7 sm:w-7'"
+          />
           <span
             class="ml-2 font-display font-black text-[#141414] leading-none tracking-tight transition-all duration-300"
             :class="isAtEnd ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'"

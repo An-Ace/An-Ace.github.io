@@ -4,6 +4,7 @@ import { Link2 } from '@lucide/vue'
 import { useToast } from '~/composables/useToast'
 import { useThemeConfig } from '~/composables/useThemeConfig'
 import { PAGE_NAV } from '~~/config/profile'
+import BrandMark from '~/components/BrandMark.vue'
 
 const toast = useToast()
 const { themeConfig } = useThemeConfig()
@@ -40,11 +41,7 @@ function copyPageLink() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs sm:text-sm text-[#141414]/70">
       <div class="flex items-center gap-3">
         <NuxtLink to="/" class="inline-flex items-center gap-1.5 cursor-pointer">
-          <span
-            class="inline-block w-2 h-2 rounded-full"
-            :style="{ backgroundColor: themeConfig.colors.accentPrimary }"
-            aria-hidden="true"
-          ></span>
+          <BrandMark static class="h-5 w-5" />
           <span class="font-display font-black text-base text-[#141414]">
             {{ brandLabel }}
           </span>
