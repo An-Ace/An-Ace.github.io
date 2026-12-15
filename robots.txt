@@ -1,0 +1,19 @@
+# START nuxt-robots (indexable)
+User-agent: *
+Disallow: 
+
+User-agent: *
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+Allow: /
+Allow: /og-image.png
+Allow: /llms.txt
+
+Sitemap: https://an-ace.github.io/sitemap.xml
+# END nuxt-robots

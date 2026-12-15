@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{J as e,N as t,O as n,P as r,Z as i,j as a,rt as o,ut as s}from"#entry";import{S as c,r as l,t as u}from"./DLQcF74a.js";var d={class:`flex flex-col min-h-screen bg-[#f5f5f7] text-[#141414]`},f={id:`main-content`,class:`flex-grow pt-20`},p=r({__name:`default`,setup(r){return(r,p)=>(e(),a(`div`,d,[t(l),n(`main`,f,[t(s(c),{"reduced-motion":`user`},{default:o(()=>[i(r.$slots,`default`)]),_:3})]),t(u)]))}});export{p as default};
