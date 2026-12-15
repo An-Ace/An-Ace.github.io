@@ -1621,7 +1621,9 @@ onMounted(() => {
 
     const activeHoldDir = heldKeyDir
     if (activeHoldDir !== 0) {
-      window.scrollBy({ top: activeHoldDir * (1050 * dt), behavior: 'auto' })
+      // 'instant' (bukan 'auto'): html memakai scroll-behavior: smooth, sehingga 'auto'
+      // memicu animasi smooth baru tiap frame yang langsung dibatalkan frame berikutnya
+      window.scrollBy({ top: activeHoldDir * (1050 * dt), behavior: 'instant' })
     }
     const elapsed = (now - startTime) / 1000
 
