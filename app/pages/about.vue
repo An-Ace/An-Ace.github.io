@@ -90,6 +90,22 @@ const strengthIcons = [CodeXml, Cloud, Database, Plug]
     <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 grid lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16">
       <div>
         <SectionTitle eyebrow="Who I am" title="I take products from idea to production, then keep them running." />
+        <Reveal class="relative mt-8 w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[384px]">
+          <!-- Accent block offset behind the photo -->
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-[#C8102E]/10 border border-[#C8102E]/15"
+          />
+          <img
+            src="/images/me/technician.webp"
+            :alt="`${profile.name} at work`"
+            width="384"
+            height="477"
+            loading="lazy"
+            decoding="async"
+            class="relative w-full h-auto rounded-3xl border border-black/[0.06] bg-[#f5f5f7] object-cover shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]"
+          >
+        </Reveal>
       </div>
       <Reveal :stagger="0.1" class="space-y-5 text-base sm:text-[17px] leading-relaxed text-[#141414]/75">
         <RevealItem v-for="(para, i) in profile.summary" :key="i" as="p">{{ para }}</RevealItem>
