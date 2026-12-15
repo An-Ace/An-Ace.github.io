@@ -1,0 +1,258 @@
+{
+  "$schema": "./themeConfig.schema.json",
+  "demo": {
+    "enabled": false,
+    "buttonLabel": "Customize Demo"
+  },
+  "identity": {
+    "brandText": "Muhammad Nasrulloh",
+    "greetingBig": "Hi",
+    "name": "ANAS",
+    "eyebrow": "I'm",
+    "role": "Fullstack Developer",
+    "tagline": "Fullstack Developer · DevOps · Database Engineer",
+    "languagesLabel": "LANGUAGES",
+    "languages": [
+      "Indonesian",
+      "English"
+    ],
+    "personalityLabel": "PERSONALITY",
+    "personality": [
+      "Curious",
+      "Talkative",
+      "Independent"
+    ],
+    "pillars": [
+      {
+        "eyebrow": " ",
+        "lines": [
+          "Fullstack",
+          "Developer"
+        ]
+      },
+      {
+        "eyebrow": " ",
+        "lines": [
+          "Adaptive",
+          "Soul"
+        ]
+      }
+    ],
+    "archive": {
+      "eyebrow": "CAREER ·",
+      "lines": [
+        "3+ Years"
+      ],
+      "id": "career-archive",
+      "label": "View Career",
+      "url": "/career"
+    }
+  },
+  "seo": {
+    "title": "Muhammad Nasrulloh (Anas) | Fullstack Developer · DevOps · Database Engineer",
+    "description": "Muhammad Nasrulloh (Anas) is a Fullstack Developer from Mojokerto, Indonesia with ~3 years of experience shipping TypeScript web apps end to end: frontend, backend, DevOps, and databases. Founder of NiagaCenter.",
+    "url": "https://an-ace.github.io/",
+    "ogImage": "https://an-ace.github.io/og-image.png",
+    "ogImageAlt": "Muhammad Nasrulloh (Anas) · Fullstack Developer",
+    "siteName": "Anas · Muhammad Nasrulloh",
+    "locale": "en_US",
+    "twitterHandle": "",
+    "author": "Muhammad Nasrulloh",
+    "keywords": "Muhammad Nasrulloh, Anas, Fullstack Developer, DevOps, Database Engineer, TypeScript, Next.js, Nuxt, NestJS, Go, Docker, Kubernetes, PostgreSQL, Mojokerto, Indonesia, NiagaCenter",
+    "services": [
+      "Fullstack Web Development (Next.js, Nuxt, NestJS)",
+      "DevOps, Self-Hosted Infrastructure & CI/CD",
+      "Database Design & Optimization (PostgreSQL, MySQL, MongoDB, Redis)"
+    ]
+  },
+  "colors": {
+    "skyTop": "#f8f9fb",
+    "skyMid": "#e7eaef",
+    "skyBottom": "#d3d9e3",
+    "accentPrimary": "#C8102E",
+    "accentDark": "#8E0B20",
+    "inkPrimary": "#1e293b",
+    "inkMuted": "#8896ab",
+    "groundFill": "#e5e7eb",
+    "groundSubFill": "#cbd5e1",
+    "trackColor": "#C8102E",
+    "mountainFar": "#dce3ec",
+    "mountainMid": "#c8d3e1",
+    "mountainNear": "#dde4ee",
+    "sunColor": "#fde047",
+    "starColor": "#fbbf24",
+    "droneNeutralColor": "#94a3b8"
+  },
+  "atmosphere": {
+    "weatherMode": "sunny",
+    "showSun": true,
+    "sunXRatio": 0.84,
+    "sunY": 105,
+    "sunRadius": 42,
+    "showClouds": true,
+    "cloudSpeed": 10,
+    "showBirds": true,
+    "birdCount": 5,
+    "showLightShafts": true,
+    "mountainLayers": {
+      "far": true,
+      "mid": true,
+      "near": false
+    }
+  },
+  "character": {
+    "preset": "runner-girl",
+    "sitOffsetX": 0,
+    "sitOffsetY": 0,
+    "hairColor": "#dc2626",
+    "outfitColor": "#18181b",
+    "skinColor": "#fed7aa",
+    "accentColor": "#C8102E",
+    "shoeColor": "#ffffff",
+    "modes": {
+      "developer": {
+        "enabled": true,
+        "startX": 1650,
+        "endX": 2750,
+        "label": "DEVELOPER MODE"
+      },
+      "biker": {
+        "enabled": true,
+        "startX": 3150,
+        "endX": 5050,
+        "label": "BIKER MODE"
+      },
+      "runner": {
+        "enabled": true,
+        "startX": 9600,
+        "endX": 11600,
+        "label": "RUNNER MODE"
+      },
+      "superPower": {
+        "enabled": true,
+        "startX": 11600,
+        "endX": 13100,
+        "label": "SUPER GEL!"
+      }
+    }
+  },
+  "companions": {
+    "cat": {
+      "enabled": true,
+      "breed": "persian-tortie",
+      "name": "Gembul",
+      "offsetX": 90
+    },
+    "dog": {
+      "enabled": true,
+      "breed": "pomeranian",
+      "name": "Michi",
+      "offsetX": 215
+    },
+    "extra": {
+      "enabled": false,
+      "type": "fox",
+      "name": "Foxy",
+      "offsetX": 330
+    }
+  },
+  "worldObjects": {
+    "worldLength": 15200,
+    "showTrafficLight": true,
+    "showDroneShow": true,
+    "showFinishFlag": true,
+    "showFinishStar": true,
+    "showStravaStats": true,
+    "stravaLabel": "STRAVA"
+  },
+  "cta": {
+    "eyebrow": "OPEN TO WORK · REMOTE & FREELANCE",
+    "label": "HIRE ME",
+    "url": "https://wa.me/6281232340020",
+    "showReplayButton": true
+  },
+  "skills": [
+    {
+      "name": "Fullstack TypeScript",
+      "shortLabel": "FULLSTACK",
+      "desc": "Next.js, Nuxt, React and Vue on the front, Node, Bun and NestJS on the back.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Backend & API Engineering",
+      "shortLabel": "BACKEND & API",
+      "desc": "REST APIs, webhooks, auth and Go services built to stay reliable in production.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "DevOps & Cloud",
+      "shortLabel": "DEVOPS",
+      "desc": "Docker, Kubernetes, Nginx, Dokploy, Linux VPS and GitHub Actions CI/CD.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Database Engineering",
+      "shortLabel": "DATABASES",
+      "desc": "PostgreSQL, MySQL, MongoDB and Redis: schema design, caching and tuning.",
+      "color": "#C8102E"
+    },
+    {
+      "name": "Integrations & Automation",
+      "shortLabel": "INTEGRATIONS",
+      "desc": "WhatsApp gateways, Indonesian and global payment gateways, and n8n workflows.",
+      "color": "#C8102E"
+    }
+  ],
+  "projects": [
+    {
+      "eyebrow": "Founder",
+      "id": "niagacenter",
+      "title": "NiagaCenter",
+      "subtitle": "Multi-product Tech Startup",
+      "description": "A multi-product tech startup running several SaaS products for Indonesian businesses.",
+      "buttonLabel": "Visit niagacenter.com",
+      "url": "https://niagacenter.com"
+    },
+    {
+      "eyebrow": "Project",
+      "id": "pesen-app",
+      "title": "Pesen.App",
+      "subtitle": "Multi-tenant F&B Ordering",
+      "description": "Multi-tenant online ordering platform for F&B, with QRIS payments and per-tenant subdomains.",
+      "buttonLabel": "Visit pesen.app",
+      "url": "https://pesen.app"
+    },
+    {
+      "eyebrow": "Project",
+      "id": "niagachat",
+      "title": "NiagaChat",
+      "subtitle": "AI WhatsApp Automation SaaS",
+      "description": "AI-powered WhatsApp automation SaaS running on self-hosted infrastructure.",
+      "buttonLabel": "Visit niagachat.com",
+      "url": "https://niagachat.com"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does Muhammad Nasrulloh (Anas) do?",
+      "answer": "Anas is a Fullstack Developer with about 3 years of experience who owns products end to end: frontend, backend, DevOps, databases, deployment and maintenance, mainly in the TypeScript ecosystem (Next.js, Nuxt, NestJS, Node/Bun) plus Go."
+    },
+    {
+      "question": "Is Anas available for new work?",
+      "answer": "Yes. Anas is open to full-time, remote, and freelance opportunities. The fastest way to reach him is WhatsApp (+62 812-3234-0020) or email (muhammadnasrulloh.id@gmail.com)."
+    },
+    {
+      "question": "What has Anas built?",
+      "answer": "Professionally: an LMS, e-commerce platforms, an F&B POS, AI-powered SaaS (including vistudio.id with 2,000+ users) and a survey platform for Bank BTN. Independently, he founded NiagaCenter and builds pesen.app and NiagaChat."
+    }
+  ],
+  "contacts": {
+    "email": "muhammadnasrulloh.id@gmail.com",
+    "whatsapp": "https://wa.me/6281232340020",
+    "upwork": "",
+    "github": "https://github.com/an-ace",
+    "linkedin": "https://linkedin.com/in/an-ace",
+    "twitter": "",
+    "themeforest": ""
+  }
+}
