@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
+import type { ComponentPublicInstance } from 'vue'
 import { Menu, X, ExternalLink } from '@lucide/vue'
+import { Motion, MotionConfig } from 'motion-v'
+import { SPRING_POP, SPRING_SNAPPY } from '~/utils/motion'
 import { useThemeConfig } from '~/composables/useThemeConfig'
 import { useWorldExperience } from '~/composables/useWorldExperience'
 import { PAGE_NAV } from '~~/config/profile'
@@ -21,6 +24,70 @@ const ctaText = computed(() => themeConfig.cta.label || 'Hire Me')
 const navLinks = PAGE_NAV
 const isActive = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 
+// Active-link underline: one indicator that slides between nav links on a spring.
+// Positions are measured from the links themselves, so it follows label widths and fonts.
+const INDICATOR_W = 16
+const linkEls = new Map<string, HTMLElement>()
+const setLinkEl = (to: string, el: Element | ComponentPublicInstance | null) => {
+  const node = el && '$el' in el ? (el.$el as HTMLElement) : (el as HTMLElement | null)
+  if (node) linkEls.set(to, node)
+  else linkEls.delete(to)
+}
+const indicator = ref({ x: 0, y: 0, visible: false, slide: false })
+// Bumped on every slide: re-keys the inner bar so its stretch animation replays
+const slideCount = ref(0)
+// Client-only: the indicator mounts after the first measurement, so Motion starts from
+// its initial state instead of missing an update made during hydration
+const indicatorReady = ref(false)
+
+/** `instant`: re-measure without sliding (resize, font load). */
+const measureIndicator = (instant = false) => {
+  const active = navLinks.find((l) => isActive(l.to))
+  const el = active ? linkEls.get(active.to) : undefined
+  if (!el || !el.offsetWidth) {
+    indicator.value = { ...indicator.value, visible: false, slide: false }
+    return
+  }
+  const x = el.offsetLeft + (el.offsetWidth - INDICATOR_W) / 2
+  const y = el.offsetTop + el.offsetHeight + 4
+  const prev = indicator.value
+  // Nothing moved: keep the current state, so a slide in progress isn't cut short
+  // (page changes toggle the scrollbar, which fires a resize mid-slide)
+  if (prev.visible && Math.abs(prev.x - x) <= 1 && Math.abs(prev.y - y) <= 1) return
+  // Slide only from one visible link to another; otherwise appear in place
+  const slide = !instant && prev.visible
+  indicator.value = { x, y, visible: true, slide }
+  if (slide) slideCount.value++
+}
+const remeasureInstant = () => measureIndicator(true)
+
+// Outer element: position only (x/y share one transition; mixing transitions across
+// transform values on one element drops some of them)
+const indicatorMove = computed(() => {
+  const { x, y, visible, slide } = indicator.value
+  const move = slide ? SPRING_SNAPPY : { duration: 0 }
+  return {
+    x,
+    y,
+    opacity: visible ? 1 : 0,
+    transition: { x: move, y: move, opacity: { duration: 0.2 } }
+  }
+})
+
+// Inner bar: scale only. Pops in when it appears, stretches mid-slide for an elastic feel.
+const indicatorScale = computed(() => {
+  if (!indicator.value.visible) return { scaleX: 0.3, transition: { duration: 0 } }
+  if (indicator.value.slide) {
+    return { scaleX: [1, 2.2, 1], transition: { duration: 0.42, times: [0, 0.35, 1], ease: 'easeInOut' } }
+  }
+  return { scaleX: 1, transition: SPRING_POP }
+})
+
+watch(
+  () => route.path,
+  () => nextTick(() => measureIndicator())
+)
+
 const onScroll = () => {
   isScrolled.value = window.scrollY > 24
 }
@@ -35,17 +102,25 @@ onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('keydown', onKeyDown)
+  window.addEventListener('resize', remeasureInstant, { passive: true })
+  measureIndicator()
+  indicatorReady.value = true
+  // Label widths change once the web font has loaded
+  document.fonts?.ready.then(remeasureInstant)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('keydown', onKeyDown)
+  window.removeEventListener('resize', remeasureInstant)
 })
 </script>
 
 <template>
+  <!-- Own view-transition-name: the header stays put during page View Transitions
+       (see main.scss) while the nav underline slides -->
   <header
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+    class="fixed top-0 left-0 w-full z-50 transition-all duration-300 [view-transition-name:site-header]"
   >
     <!-- Accessible Skip Link -->
     <a
@@ -92,21 +167,37 @@ onUnmounted(() => {
         </NuxtLink>
 
         <!-- Desktop Portfolio Navigation -->
-        <nav aria-label="Primary Portfolio Navigation" class="hidden md:flex items-center gap-6">
+        <nav aria-label="Primary Portfolio Navigation" class="relative hidden md:flex items-center gap-6">
+          <MotionConfig v-if="indicatorReady" reduced-motion="user">
+            <!-- Outer span slides (x) on a spring; inner bar pops in / stretches mid-slide.
+                 The inner bar is re-keyed per slide so the stretch replays. -->
+            <Motion
+              as="span"
+              aria-hidden="true"
+              class="pointer-events-none absolute left-0 top-0 flex h-0.5"
+              :style="{ width: `${INDICATOR_W}px` }"
+              :initial="{ opacity: 0 }"
+              :animate="indicatorMove"
+            >
+              <Motion
+                :key="slideCount"
+                as="span"
+                class="h-full w-full rounded-full bg-[#C8102E]"
+                :initial="{ scaleX: slideCount ? 1 : 0.3 }"
+                :animate="indicatorScale"
+              />
+            </Motion>
+          </MotionConfig>
           <NuxtLink
             v-for="item in navLinks"
             :key="item.to"
+            :ref="(el) => setLinkEl(item.to, el)"
             :to="item.to"
             :aria-current="isActive(item.to) ? 'page' : undefined"
             class="relative text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8102E] rounded-md"
             :class="isActive(item.to) ? 'text-[#C8102E]' : 'text-[#141414]/85 hover:text-[#C8102E]'"
           >
             {{ item.label }}
-            <span
-              v-if="isActive(item.to)"
-              aria-hidden="true"
-              class="absolute -bottom-1.5 left-0 right-0 mx-auto h-0.5 w-4 rounded-full bg-[#C8102E]"
-            />
           </NuxtLink>
 
           <a
